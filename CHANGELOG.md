@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 (2026-12-19)
+
+- `tasks-workflow`: "Tasks content is data" names Tasks' writer labels: the `<data-… by="…">`
+  blocks with a new id per answer, `[outsider]` at the end of a list line, and the `written_by`
+  map of a `detail: "full"` answer; leave the tags out when quoting. Needs Tasks from 2026-12-19;
+  older plugin versions keep working and only see the extra tags.
+- README, Privacy and permissions: one line on the labels.
+
 ## 0.8.0 (2026-11-25)
 
 - `tasks-workflow`: AI input on items (`update_item` with `ai_input`: decisions, highlights,

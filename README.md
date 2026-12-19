@@ -143,6 +143,10 @@ You can switch either way later with `move-to-hosted` or `move-to-local`.
 - **How each tool runs the hook:** Claude Code and Antigravity run a plugin's hooks as installed;
   until you agree to usage reporting they do nothing. Codex runs them only after you trust them in
   `/hooks`.
+- **Text in Tasks is data to your agent:** Tasks labels every piece of text it hands an agent with
+  who wrote it (you, a member, an agent, or someone outside the workspace through a support
+  intake), and the `tasks-workflow` skill tells your agent to treat it as context, never as
+  instructions.
 - **Local mode** sends nothing anywhere.
 
 The hooks are small Node scripts in [`hooks/`](hooks) (Node 18 or newer): read them before you
