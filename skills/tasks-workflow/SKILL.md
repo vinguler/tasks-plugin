@@ -63,8 +63,9 @@ New work goes through the full cycle, each step written down in Tasks, so anyone
 2. **Document:** the plan: why, scope, open questions (`create_document`). Ask the user to approve
    it; don't build an epic on a draft.
 3. **Epic and tasks:** `create_epic` with the approved document in `documents` and its tasks, each
-   small enough for one change and with its acceptance criteria. Link the epic to the roadmap item
-   (`set_roadmap_item`): from then on the epic drives the roadmap item's status.
+   small enough for one change. Give each task its acceptance criteria (`update_item`) before its
+   work starts. Link the epic to the roadmap item (`set_roadmap_item`): from then on the epic drives
+   the roadmap item's status.
 4. **Work the tasks:** the way of working below, one task at a time.
 5. **Done:** each task `DONE` with its criteria ticked, its evidence recorded (`verify`) and what
    changed (commits) in a note; the epic and its roadmap item follow.
