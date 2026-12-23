@@ -49,8 +49,10 @@ You can't complete these yourself. Tell the user exactly this, for their tool:
 - **Log in** (every tool): it opens a browser. The user logs in or signs up at Tasks, picks the
   workspace and clicks Allow.
   - Claude Code: start a new session, run `/mcp`, pick `plugin:tasks:tasks`, choose Authenticate.
-  - Codex: run `codex mcp login tasks`, then start a new session.
-  - Antigravity: start a session, run `/mcp`, pick `tasks`, sign in.
+  - Codex: run `codex mcp login tasks`, then start a new session. If it opens a hooks review,
+    they review the hooks or close it with Esc before they type anything.
+  - Antigravity: start a session, run `/mcp`, pick `tasks_tasks` (or `tasks`), choose Authenticate.
+    The browser ends on a code: they paste it into Antigravity's own sign-in box, never the chat.
 - **Trust the hooks** (Codex only, optional): run `/hooks` in Codex and trust the Tasks hooks.
   Without it everything works except usage reporting. Codex asks again after every plugin
   update. Claude Code and Antigravity run plugin hooks without a trust step.

@@ -15,7 +15,8 @@ description: Take a workspace from hosted Tasks (tasks.vinguler.com) to Tasks lo
    move it aside (`.tasks.bak-<date>/`) first. Never merge two `.tasks/` folders.
 4. **Copy:** extract only `.tasks/` into the project root (`unzip <zip> '.tasks/*' -d <project>`).
    The zip's `workspace.json`, `documents/` and `projects/` aren't needed locally; leave them in
-   the zip.
+   the zip. Acceptance criteria, evidence and approvals are only in `workspace.json`: tell the user
+   to keep the zip if they want them.
 5. **Check it reads:** open `config.json` (`"mode": "local"`, the projects and their `next`), one
    item and one document. Items are open work only: the Trash stays in the export's
    `workspace.json`.

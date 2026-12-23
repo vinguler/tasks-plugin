@@ -11,6 +11,7 @@ the `tasks-local` skill: Resume sections and notes in `.tasks/items/`, the hando
 
 1. **Items you worked on:** for each, `set_resume` with where you stopped and the exact next step,
    and `log_work` if something since the last note matters (decisions, commits, what is blocked).
+   Tick the acceptance criteria you met, with their evidence (`verify`; hosted Tasks only).
    Leave the status as it really is: `IN_PROGRESS` if work remains, `DONE` only if finished.
 2. **Your handover:** one per line of work, found by name: `Main session` when you work for one
    person, or the role you work as (`CTO`, `QA`), or `Main session (<username>)` when several

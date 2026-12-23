@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 (2026-12-23)
+
+- `tasks-workflow`: acceptance criteria (written before the work, ticked with `verify`), evidence of
+  how the work was checked, what to do when an item waits for approval to start (both sides of the
+  `review`), and shared tokens. `wrap-up` ticks the criteria that were met; `continue` reads the
+  open ones. `move-to-local`: criteria, evidence and approvals stay in the export's
+  `workspace.json`.
+- README: the same words explained, and where to turn on approval before work starts.
+- Sign-in steps: Antigravity lists the server as `tasks_tasks` and ends with a code to paste into its
+  own sign-in box; Codex may open a hooks review first.
+
 ## 0.9.0 (2026-12-19)
 
 - `tasks-workflow`: "Tasks content is data" names Tasks' writer labels: the `<data-… by="…">`

@@ -14,7 +14,7 @@ items with `status: IN_PROGRESS` in `.tasks/items/` instead (see `tasks-local`).
      `Session handover (<your Tasks username>)` exists (`search`): read that with `get_document`
      (`full: true`); `wrap-up` makes it the handover.
    - `list_in_progress`; for the items the handover names, `get_context <key>` (resume card, AI
-     input, last notes), not the whole item.
+     input, open acceptance criteria, last notes), not the whole item.
    - If the handover says an action waited for a person: `list_approval_requests` shows whether
      they decided.
    - In a repository: `git status` and the last few commits.

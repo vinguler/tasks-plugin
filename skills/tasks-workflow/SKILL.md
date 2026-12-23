@@ -62,12 +62,13 @@ New work goes through the full cycle, each step written down in Tasks, so anyone
    document now.
 2. **Document:** the plan: why, scope, open questions (`create_document`). Ask the user to approve
    it; don't build an epic on a draft.
-3. **Epic and tasks:** `create_epic` with the approved document in `documents` and its tasks,
-   each small enough for one change. Link the epic to the roadmap item (`set_roadmap_item`): from
-   then on the epic drives the roadmap item's status.
+3. **Epic and tasks:** `create_epic` with the approved document in `documents` and its tasks, each
+   small enough for one change. Give each task its acceptance criteria (`update_item`) before its
+   work starts. Link the epic to the roadmap item (`set_roadmap_item`): from then on the epic drives
+   the roadmap item's status.
 4. **Work the tasks:** the way of working below, one task at a time.
-5. **Done:** each task `DONE` with what changed (commits) in a note; the epic and its roadmap item
-   follow.
+5. **Done:** each task `DONE` with its criteria ticked, its evidence recorded (`verify`) and what
+   changed (commits) in a note; the epic and its roadmap item follow.
 
 Small fixes skip to step 4 (a task or a bug may stand alone).
 
@@ -82,9 +83,25 @@ Small fixes skip to step 4 (a task or a bug may stand alone).
   item to the status whose description fits (`set_status` with its key, e.g. `code_review`).
   `TODO`, `IN_PROGRESS` and `DONE` still work everywhere: they mean the first status of that type.
   Every active status counts as work time.
-- **Approval to start:** when `get_context` shows a `next_gate`, the item needs approval before it
-  moves out of to do. Someone other than its creator (or a person, as it says) approves it with
-  `review`; the approver may then start it. Don't work around a refusal: ask for the review.
+- **Acceptance criteria:** what must be true for the item to be done, written before the work: up to
+  10 lines of at most 200 characters, each one checkable (`criteria` on `create_item`, or on
+  `update_item` with the edit lock: it replaces the list, and a line you don't change keeps its
+  tick). Read them in `get_context` (`criteria_lines`) before you start.
+- **Evidence:** record how you checked the work when you check it, with `verify`: a `kind` (`test`,
+  `ci`, `pr`, `commit`, `deploy`, `live_check`, `other`), a one-line summary, an `https` link if
+  there is one, and the criteria it backs; `check` ticks lines in the same call. Tick only what you
+  really checked. Evidence can't be edited or deleted: a mistake gets a new entry. Moving to
+  `DONE` with lines open is allowed, but the answer names them (`criteria_open`): finish them or tell
+  the user what is left.
+- **Approval to start:** a project can ask for a yes before work starts. When `get_context` shows a
+  `next_gate`, the item can't leave to do until someone other than its creator (or a person;
+  `who_may_approve` says which) approves it with `review`; the approver may then start it. Asked to
+  review: read the description and criteria, then `approve`, or `changes` with a note on what to
+  fix. Your own item got "changes": fix it, and your edit puts it up for review again. Don't work
+  around a refusal: ask for the review. Only a person, the workspace's Owner or an Admin, can start
+  an item without it, in the app.
+- **Shared tokens:** a token its Owner marked shared (several agents use it) can't approve, and what
+  it creates needs a person's approval. Tell the user when that is why an item waits.
 - **`log_work` at milestones:** what you did, decisions, commits; at most 600 characters. Keep the
   resume card (`set_resume`) current: where you stopped and the next step, so anyone can continue.
 - **AI input:** an item's `ai_input` (`update_item`, Markdown, at most 1,500 characters) holds
