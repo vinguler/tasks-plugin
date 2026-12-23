@@ -67,6 +67,12 @@ web app, mid-way through:
 Or let your AI tool install it: open this repository in it (or give it the link) and ask it to
 install the plugin. [AGENTS.md](AGENTS.md) tells it the steps for its own tool.
 
+Or paste one prompt: once you have a Tasks workspace with a project, Tasks makes a **setup prompt**
+for them, on the [install page](https://tasks.vinguler.com/install) when you're signed in and under
+Settings › API tokens. Paste it into your tool in the folder you work in: it installs this plugin,
+adds a short Tasks section to that folder's `AGENTS.md` and makes your first item, asking before
+each step. You sign in yourself, and the prompt holds no token.
+
 ## What you can ask your agent
 
 - "Plan &lt;feature&gt;: write the document, then break it into an epic and tasks."

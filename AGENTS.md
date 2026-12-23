@@ -8,6 +8,10 @@ in [README.md](README.md). Both say the same.
 (`agy`), on Linux or macOS. Other tools aren't supported yet: say so plainly rather than
 improvising an install.
 
+**If the user pasted the "Tasks setup prompt"** (Tasks makes it for their workspace and project),
+follow that prompt: it has these same install steps and also sets up the folder. If they only asked
+to install the plugin, follow this file.
+
 ## 1. Work out which tool you are
 
 Use the steps for the tool you are running in. If the user asks for a different tool, give them
