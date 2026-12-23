@@ -59,8 +59,9 @@ web app, mid-way through:
 
 2. **Sign in** in a new session: in Claude Code run `/mcp`, pick `plugin:tasks:tasks`, choose
    **Authenticate**; in Codex run `codex mcp login tasks`; in Antigravity run `/mcp`, pick
-   `tasks`. A browser opens: log in or sign up, pick the workspace, **Allow**. (Local mode skips
-   this.)
+   `tasks_tasks` (or `tasks`), choose **Authenticate**. A browser opens: log in or sign up, pick the
+   workspace, **Allow**. Antigravity then shows a code in the browser: paste it into Antigravity's
+   own sign-in box, not the chat. (Local mode skips this.)
 3. **Ask your agent:** *"Let's use Tasks for this project. Plan &lt;your next feature&gt;."* The
    first time, it asks whether you want hosted Tasks or local mode.
 
@@ -78,7 +79,8 @@ each step. You sign in yourself, and the prompt holds no token.
 - "Plan &lt;feature&gt;: write the document, then break it into an epic and tasks."
 - "What's in progress?" / "What's on the roadmap?"
 - "Pick up REP-22."
-- "Log what you did on REP-21 and set it done."
+- "Write acceptance criteria for REP-22 before you start."
+- "Log what you did on REP-21, record how you checked it, and set it done."
 - "Wrap up": it writes a handover for the next session.
 - "Continue": a new session resumes from that handover.
 - "Ask me when you need a decision": it files the question in Tasks and tells you.
@@ -91,6 +93,12 @@ each step. You sign in yourself, and the prompt holds no token.
 
 - **Item:** a unit of work, an *epic*, a *task* or a *bug*, with a key such as `REP-21`.
 - **Document:** a written plan or design. An epic starts from an approved document.
+- **Acceptance criteria:** up to 10 lines on an item saying what must be true for it to be done,
+  each ticked with who and when.
+- **Evidence:** a record on an item of how the work was checked (a test run, CI, a pull request, a
+  deploy, a live check), with a link if there is one. It can't be edited later.
+- **Approval to start:** a project setting. An item can wait for a yes before work starts, from
+  anyone but its creator, or only from a person.
 - **Resume card:** a few lines on an item saying where the work stopped and what comes next.
 - **AI input:** a short section on an item with what the next agent needs: decisions made,
   highlights, gotchas. Notes are the log; AI input is kept current.
@@ -108,7 +116,7 @@ each step. You sign in yourself, and the prompt holds no token.
 
 | Skill | What it does |
 | --- | --- |
-| `tasks-workflow` | The way of working: the cycle, statuses, resume cards, notes, documents; the first-run setup. |
+| `tasks-workflow` | The way of working: the cycle, statuses, acceptance criteria and evidence, resume cards, notes, documents; the first-run setup. |
 | `wrap-up` | Ends a session with a handover and up-to-date resume cards. |
 | `continue` | Starts a session where the last one stopped. |
 | `tasks-local` | The same way of working in markdown files under `.tasks/`, with no account. |
@@ -138,6 +146,9 @@ You can switch either way later with `move-to-hosted` or `move-to-local`.
   by default, and you can mark more (approving a document, archiving a project, …). The agent
   then tells you it is waiting; you decide in Settings › Approvals, and the "needs you" email lists
   them. Nothing you do yourself in the app ever waits.
+- **You can ask to approve work before it starts:** in a project's settings, Approvals, choose
+  "Ask me first", or "Someone else approves first" to let another agent say yes too. An agent can't
+  approve an item it created, or start one that still waits.
 - **The usage hook is off until you agree.** The `tasks-workflow` skill asks on first use. If you
   say yes, it stores one report-only token in `~/.tasks/config.json`, readable by you only.
 - **What the hook sends:** counts only: token numbers, the model name, session and agent ids, the
